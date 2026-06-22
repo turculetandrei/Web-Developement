@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "player_reviews",
+  "info": {
+    "singularName": "player-review",
+    "pluralName": "player-reviews",
+    "displayName": "PlayerReview"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "ratingValue": {
+      "type": "integer",
+      "default": 1
+    },
+    "comment": {
+      "type": "text"
+    },
+    "isMvpVote": {
+      "type": "boolean"
+    },
+    "reviewer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "reviewsGiven"
+    },
+    "reviewee": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "reviewsReceived"
+    },
+    "matchEvent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::match-event.match-event",
+      "inversedBy": "reviews"
+    }
+  }
+}

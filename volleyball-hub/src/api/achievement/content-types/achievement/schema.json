@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "achievements",
+  "info": {
+    "singularName": "achievement",
+    "pluralName": "achievements",
+    "displayName": "Achievement"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "badgeName": {
+      "type": "string"
+    },
+    "xpPoints": {
+      "type": "integer"
+    },
+    "badgeTier": {
+      "type": "enumeration",
+      "enum": [
+        "bronze",
+        "silver",
+        "gold"
+      ]
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "myAchievements"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "collectionType",
+  "collectionName": "match_events",
+  "info": {
+    "singularName": "match-event",
+    "pluralName": "match-events",
+    "displayName": "MatchEvent"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "gameStatus": {
+      "type": "enumeration",
+      "enum": [
+        "open",
+        "almost_full",
+        "confirmed",
+        "finished",
+        " cancelled"
+      ]
+    },
+    "accessType": {
+      "type": "enumeration",
+      "enum": [
+        "public",
+        "private"
+      ]
+    },
+    "accessCode": {
+      "type": "string"
+    },
+    "totalCost": {
+      "type": "decimal"
+    },
+    "playerShareCost": {
+      "type": "decimal"
+    },
+    "startDateTime": {
+      "type": "time"
+    },
+    "organizer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "hosted_matches"
+    },
+    "registrations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::player-registration.player-registration",
+      "mappedBy": "registeredMatch"
+    },
+    "ai_team_balance": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::ai-team-balance.ai-team-balance",
+      "mappedBy": "match_event"
+    },
+    "messages": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::match-message.match-message",
+      "mappedBy": "match_event"
+    },
+    "reviews": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::player-review.player-review",
+      "mappedBy": "matchEvent"
+    }
+  }
+}

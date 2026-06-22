@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "player_skill_profiles",
+  "info": {
+    "singularName": "player-skill-profile",
+    "pluralName": "player-skill-profiles",
+    "displayName": "PlayerSkillProfile"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "serve": {
+      "type": "decimal"
+    },
+    "receive": {
+      "type": "decimal"
+    },
+    "setting": {
+      "type": "decimal"
+    },
+    "attack": {
+      "type": "decimal"
+    },
+    "block": {
+      "type": "decimal"
+    },
+    "overallAiRank": {
+      "type": "decimal"
+    },
+    "description": {
+      "type": "text"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}

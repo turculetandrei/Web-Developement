@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "match_messages",
+  "info": {
+    "singularName": "match-message",
+    "pluralName": "match-messages",
+    "displayName": "MatchMessage"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "isAnnouncement": {
+      "type": "boolean"
+    },
+    "isPinned": {
+      "type": "boolean"
+    },
+    "match_event": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::match-event.match-event",
+      "inversedBy": "messages"
+    },
+    "author": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "my_messages"
+    },
+    "content": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "player_registrations",
+  "info": {
+    "singularName": "player-registration",
+    "pluralName": "player-registrations",
+    "displayName": "PlayerRegistration"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "registrationStatus": {
+      "type": "enumeration",
+      "enum": [
+        "pending",
+        "confirmed",
+        "waitlist",
+        "cancelled"
+      ]
+    },
+    "numberOfPlayers": {
+      "type": "integer",
+      "default": 1
+    },
+    "additionalPlayerNames": {
+      "type": "json"
+    },
+    "preferredPosition": {
+      "type": "string"
+    },
+    "registeredMatch": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::match-event.match-event",
+      "inversedBy": "registrations"
+    },
+    "player_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "myRegistrations"
+    }
+  }
+}

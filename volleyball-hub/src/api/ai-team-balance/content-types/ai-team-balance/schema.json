@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ai_team_balances",
+  "info": {
+    "singularName": "ai-team-balance",
+    "pluralName": "ai-team-balances",
+    "displayName": "AiTeamBalance"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "teamA_Composition": {
+      "type": "json"
+    },
+    "teamB_Composition": {
+      "type": "json"
+    },
+    "teamAPower": {
+      "type": "decimal"
+    },
+    "teamBPower": {
+      "type": "decimal"
+    },
+    "fairnessDelta": {
+      "type": "decimal"
+    },
+    "aiExplanation": {
+      "type": "text"
+    },
+    "match_event": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::match-event.match-event",
+      "inversedBy": "ai_team_balance"
+    }
+  }
+}

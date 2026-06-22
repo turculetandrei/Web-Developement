@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "service_catalogs",
+  "info": {
+    "singularName": "service-catalog",
+    "pluralName": "service-catalogs",
+    "displayName": "ServiceCatalog"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "Category": {
+      "type": "enumeration",
+      "enum": [
+        "Indoor",
+        "Beach",
+        "Mixed"
+      ]
+    },
+    "surfaceType": {
+      "type": "string"
+    },
+    "basePricePerHour": {
+      "type": "decimal"
+    },
+    "standardDuration": {
+      "type": "integer"
+    },
+    "restrictions": {
+      "type": "string"
+    },
+    "photoUrl": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "available_slots": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::slot.slot",
+      "mappedBy": "service_catalog"
+    }
+  }
+}

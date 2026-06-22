@@ -1,0 +1,7 @@
+/**
+ * match-event service
+ */
+
+import { factories } from '@strapi/strapi';
+
+export default factories.createCoreService('api::match-event.match-event');
